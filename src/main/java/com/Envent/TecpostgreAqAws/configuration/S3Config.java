@@ -11,10 +11,12 @@ import software.amazon.awssdk.services.s3.S3Client;
 @Configuration
 public class S3Config {
 
-    @Value("${aws.access.key}")
+    // Altere para bater com o properties
+    @Value("${aws.access-key-id}")
     private String accessKey;
 
-    @Value("${aws.secret.key}")
+    // Altere para bater com o properties
+    @Value("${aws.secret-access-key}")
     private String secretKey;
 
     @Value("${aws.region}")

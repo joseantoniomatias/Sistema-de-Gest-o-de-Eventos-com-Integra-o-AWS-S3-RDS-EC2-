@@ -5,6 +5,9 @@ import com.Envent.TecpostgreAqAws.domain.event.Event;
 import com.Envent.TecpostgreAqAws.dto.EventRequestDTO;
 import com.Envent.TecpostgreAqAws.repository.EventRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -12,7 +15,10 @@ import java.util.List;
 
 @Service
 public class EventService {
-
+    public Page<Event> getEvents(int page, int size, String title, Date date) {
+        Pageable pageable = PageRequest.of(page, size);
+        return repository.findByFilters(title, date, pageable);
+    }
     @Autowired
     private EventRepository repository;
 
@@ -48,8 +54,8 @@ public class EventService {
 
 
 
-    public List<Event> getAllEvents() {
-        return repository.findAll();
+   // public List<Event> getAllEvents() {
+       // return repository.findAll();
     }
-}
+
 
